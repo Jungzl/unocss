@@ -1,13 +1,13 @@
 import type { Variant } from '@unocss/core'
 import type { PresetWind4Options } from '..'
 import type { Theme } from '../theme'
-import { variantAria, variantTaggedAriaAttributes } from './aria'
-import { variantBreakpoints, variantMinBreakpoints } from './breakpoints'
+import { variantAria, variantNotAria, variantTaggedAriaAttributes } from './aria'
+import { variantBreakpoints } from './breakpoints'
 import { variantChildren } from './children'
 import { variantCombinators, variantSvgCombinators } from './combinators'
 import { variantContainerQuery } from './container'
-import { variantColorsMediaOrClass, variantColorsScheme } from './dark'
-import { variantDataAttribute, variantTaggedDataAttributes } from './data'
+import { variantColorsMediaOrClass, variantColorsScheme, variantNotDark } from './dark'
+import { variantDataAttribute, variantNotDataAttribute, variantTaggedDataAttributes } from './data'
 import { variantLanguageDirections } from './directions'
 import { variantImportant } from './important'
 import { variantInert } from './inert'
@@ -26,57 +26,64 @@ import { variantNegative } from './negative'
 import { placeholderModifier } from './placeholder'
 import { variantPartClasses, variantPseudoClassesAndElements, variantPseudoClassFunctions, variantTaggedPseudoClasses } from './pseudo'
 import { variantStartingStyle } from './startingstyle'
-import { variantSupports } from './supports'
+import { variantNotSupports, variantSupports } from './supports'
 
 export function variants(options: PresetWind4Options): Variant<Theme>[] {
+  // Registration order follows Tailwind's variant order; extra variants stay at the end.
   return [
-    variantAria,
-    variantDataAttribute,
-    variantCssLayer,
-
-    variantSelector,
-    variantInternalLayer,
-    variantNegative,
-    variantStartingStyle,
-    variantImportant(),
-    variantSupports,
-    variantNoscript,
-    variantScripting,
-    variantPrint,
-    variantCustomMedia,
-    ...variantContrasts,
-    ...variantMotions,
-    ...variantOrientations,
-    ...variantForcedColors,
-    ...variantInvertedColors,
-    ...variantPointers,
-    variantContainerQuery,
-    variantMinBreakpoints(),
-    variantBreakpoints(),
-    ...variantCombinators,
-    ...variantSvgCombinators,
-
-    placeholderModifier,
-    ...variantPseudoClassesAndElements(),
-    variantPseudoClassFunctions(),
-    ...variantTaggedPseudoClasses(options),
-
-    variantPartClasses,
-    ...variantColorsMediaOrClass(options),
-    ...variantColorsScheme,
-    ...variantLanguageDirections,
-    variantScope,
     ...variantChildren,
+
+    variantPseudoClassFunctions(['not', 'is', 'where']),
+    variantNotAria,
+    variantNotDataAttribute,
+    variantNotSupports,
+    variantNotDark,
+    ...variantTaggedPseudoClasses(options),
+    placeholderModifier,
+    ...variantPseudoClassesAndElements(key => !key.startsWith('nth')),
     variantInert,
 
-    variantVariables,
     ...variantTaggedDataAttributes,
     ...variantTaggedAriaAttributes,
 
-    variantTheme,
-
-    // variantSpaceAndDivide,
-    ...variantStickyHover,
     variantImplicitGroup,
+    variantPseudoClassFunctions(['has']),
+    variantAria,
+    variantDataAttribute,
+    ...variantPseudoClassesAndElements(key => key.startsWith('nth')),
+    variantSupports,
+
+    ...variantMotions,
+    ...variantContrasts,
+    variantContainerQuery,
+    variantBreakpoints(),
+
+    ...variantOrientations,
+    ...variantLanguageDirections,
+    ...variantColorsMediaOrClass(options),
+    ...variantColorsScheme,
+    variantStartingStyle,
+
+    variantPrint,
+    ...variantForcedColors,
+    ...variantInvertedColors,
+    ...variantPointers,
+    variantNoscript,
+
+    variantSelector,
+
+    variantCssLayer,
+    variantInternalLayer,
+    variantNegative,
+    variantImportant(),
+    ...variantCombinators,
+    ...variantSvgCombinators,
+    variantPartClasses,
+    variantScope,
+    variantVariables,
+    variantTheme,
+    ...variantStickyHover,
+    variantScripting,
+    variantCustomMedia,
   ].flat()
 }

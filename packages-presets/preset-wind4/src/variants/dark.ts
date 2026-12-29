@@ -34,5 +34,6 @@ export const variantColorsScheme: Variant<Theme>[] = [
   })),
   variantParentMatcher('@dark', '@media (prefers-color-scheme: dark)'),
   variantParentMatcher('@light', '@media (prefers-color-scheme: light)'),
-  variantParentMatcher('not-dark', '@media not (prefers-color-scheme: dark)'),
 ]
+
+export const variantNotDark = variantParentMatcher<Theme>('not-dark', '@media not (prefers-color-scheme: dark)')

@@ -1018,6 +1018,13 @@ describe('preset-wind4', () => {
 
     expect(prettified).toMatchInlineSnapshot(`
       "/* layer: default */
+      .peer-data-\\[variant\\=inset\\]\\:peer-data-\\[state\\=collapsed\\]\\:b-1 {
+        &:is(:where(.peer)[data-variant="inset"] ~ *) {
+          &:is(:where(.peer)[data-state="collapsed"] ~ *) {
+            border-width: 1px;
+          }
+        }
+      }
       .has-aria-\\[hidden\\=false\\]\\:in-data-\\[state\\=collapsed\\]\\:b-3 {
         &:has(*[aria-hidden="false"]) {
           :where(*[data-state="collapsed"]) & {
@@ -1029,13 +1036,6 @@ describe('preset-wind4', () => {
         &:is(:where(.peer)[aria-checked="true"] ~ *) {
           &:has(*[aria-level="3"]) {
             border-width: 2px;
-          }
-        }
-      }
-      .peer-data-\\[variant\\=inset\\]\\:peer-data-\\[state\\=collapsed\\]\\:b-1 {
-        &:is(:where(.peer)[data-variant="inset"] ~ *) {
-          &:is(:where(.peer)[data-state="collapsed"] ~ *) {
-            border-width: 1px;
           }
         }
       }
@@ -1318,19 +1318,7 @@ describe('preset-wind4', () => {
       .group:hover:focus .group-hover\\:fpad {
         padding: calc(var(--spacing) * 2);
       }
-      :is(.hover\\:child-pad:hover > *) {
-        padding: calc(var(--spacing) * 2);
-      }
-      :is(.hover\\:copied-pad:hover > *) {
-        padding: 1px;
-      }
       .hover\\:plain > .icon:hover {
-        color: red;
-      }
-      .hover\\:sc-dicon > .icon:hover:focus {
-        color: red;
-      }
-      .hover\\:sc-micon > .icon:hover:focus {
         color: red;
       }
       .hover\\:strong > .icon:hover {
@@ -1339,7 +1327,19 @@ describe('preset-wind4', () => {
       .sc-alias:hover > .icon {
         color: red;
       }
+      :is(.hover\\:child-pad:hover > *) {
+        padding: calc(var(--spacing) * 2);
+      }
+      :is(.hover\\:copied-pad:hover > *) {
+        padding: 1px;
+      }
       .target:focus {
+        color: red;
+      }
+      .hover\\:sc-dicon > .icon:hover:focus {
+        color: red;
+      }
+      .hover\\:sc-micon > .icon:hover:focus {
         color: red;
       }
       @media (min-width: 40rem) {
@@ -1371,43 +1371,13 @@ describe('preset-wind4', () => {
       .-m-\\[theme\\(spacing\\.sm\\)\\] {
         margin: -0.875rem;
       }
-      :where(.hover\\:space-x-4:hover > :not(:last-child)) {
-        --un-space-x-reverse: 0;
-        margin-inline-start: calc(
-          calc(var(--spacing) * 4) * var(--un-space-x-reverse)
-        );
-        margin-inline-end: calc(
-          calc(var(--spacing) * 4) * calc(1 - var(--un-space-x-reverse))
-        );
-      }
       .\\!-rotate-45 {
         rotate: -45deg !important;
       }
       .-rotate-45\\! {
         rotate: -45deg !important;
       }
-      :is(.\\*\\:data-\\[avatar\\]\\:rounded-full > *)[data-avatar] {
-        border-radius: calc(infinity * 1px);
-      }
-      :is(.data-\\[avatar\\]\\:\\*\\:rounded-full[data-avatar] > *) {
-        border-radius: calc(infinity * 1px);
-      }
       .p-2 {
-        padding: calc(var(--spacing) * 2);
-      }
-      .foo .scope-\\[\\.foo\\]\\:\\[\\&\\>\\*\\]\\:p-2 > * {
-        padding: calc(var(--spacing) * 2);
-      }
-      .\\[\\&\\>\\*\\]\\:hover\\:p-2 > *:hover {
-        padding: calc(var(--spacing) * 2);
-      }
-      .hover\\:\\[\\&\\>\\*\\]\\:p-2:hover > * {
-        padding: calc(var(--spacing) * 2);
-      }
-      :is(.\\*\\:last\\:p-2 > *):last-child {
-        padding: calc(var(--spacing) * 2);
-      }
-      :is(.last\\:\\*\\:p-2:last-child > *) {
         padding: calc(var(--spacing) * 2);
       }
       .\\!text-red-500 {
@@ -1417,15 +1387,6 @@ describe('preset-wind4', () => {
           transparent
         ) !important;
       }
-      .hover\\:icon:hover > .icon {
-        color: red;
-      }
-      .dark .group:hover .dark\\:group-hover\\:opacity-50 {
-        opacity: 50%;
-      }
-      .group:hover .dark .group-hover\\:dark\\:opacity-50 {
-        opacity: 50%;
-      }
       .\\!outline-hidden {
         outline-style: none !important;
       }
@@ -1433,11 +1394,6 @@ describe('preset-wind4', () => {
         .\\!outline-hidden {
           outline: 2px solid transparent !important;
           outline-offset: 2px !important;
-        }
-      }
-      @media (prefers-contrast: more) {
-        .contrast-more\\:p-2 {
-          padding: calc(var(--spacing) * 2);
         }
       }
       @supports (color: color-mix(in lab, red, red)) {
@@ -1449,11 +1405,33 @@ describe('preset-wind4', () => {
           ) !important;
         }
       }
-      @media (prefers-color-scheme: dark) {
-        @media (prefers-contrast: more) {
-          .\\@dark\\:contrast-more\\:p-4 {
-            padding: calc(var(--spacing) * 4);
-          }
+      :where(.hover\\:space-x-4:hover > :not(:last-child)) {
+        --un-space-x-reverse: 0;
+        margin-inline-start: calc(
+          calc(var(--spacing) * 4) * var(--un-space-x-reverse)
+        );
+        margin-inline-end: calc(
+          calc(var(--spacing) * 4) * calc(1 - var(--un-space-x-reverse))
+        );
+      }
+      .hover\\:icon:hover > .icon {
+        color: red;
+      }
+      :is(.\\*\\:last\\:p-2 > *):last-child {
+        padding: calc(var(--spacing) * 2);
+      }
+      :is(.last\\:\\*\\:p-2:last-child > *) {
+        padding: calc(var(--spacing) * 2);
+      }
+      :is(.\\*\\:data-\\[avatar\\]\\:rounded-full > *)[data-avatar] {
+        border-radius: calc(infinity * 1px);
+      }
+      :is(.data-\\[avatar\\]\\:\\*\\:rounded-full[data-avatar] > *) {
+        border-radius: calc(infinity * 1px);
+      }
+      @media (prefers-contrast: more) {
+        .contrast-more\\:p-2 {
+          padding: calc(var(--spacing) * 2);
         }
       }
       @media (min-width: 40rem) {
@@ -1478,13 +1456,6 @@ describe('preset-wind4', () => {
           .md\\:outline-hidden {
             outline: 2px solid transparent;
             outline-offset: 2px;
-          }
-        }
-      }
-      @media (min-width: 48rem) {
-        @starting-style {
-          .md\\:starting\\:opacity-0 {
-            opacity: 0%;
           }
         }
       }
@@ -1521,6 +1492,35 @@ describe('preset-wind4', () => {
             }
           }
         }
+      }
+      .dark .group:hover .dark\\:group-hover\\:opacity-50 {
+        opacity: 50%;
+      }
+      .group:hover .dark .group-hover\\:dark\\:opacity-50 {
+        opacity: 50%;
+      }
+      @media (prefers-color-scheme: dark) {
+        @media (prefers-contrast: more) {
+          .\\@dark\\:contrast-more\\:p-4 {
+            padding: calc(var(--spacing) * 4);
+          }
+        }
+      }
+      @media (min-width: 48rem) {
+        @starting-style {
+          .md\\:starting\\:opacity-0 {
+            opacity: 0%;
+          }
+        }
+      }
+      .\\[\\&\\>\\*\\]\\:hover\\:p-2 > *:hover {
+        padding: calc(var(--spacing) * 2);
+      }
+      .hover\\:\\[\\&\\>\\*\\]\\:p-2:hover > * {
+        padding: calc(var(--spacing) * 2);
+      }
+      .foo .scope-\\[\\.foo\\]\\:\\[\\&\\>\\*\\]\\:p-2 > * {
+        padding: calc(var(--spacing) * 2);
       }
       /* layer: outer */
       .uno-layer-outer\\:red {
@@ -1571,21 +1571,6 @@ describe('preset-wind4', () => {
           border-width: 1px;
         }
       }
-      .has-not-data-\\[state\\=open\\]\\:b-3 {
-        &:has(*:not([data-state="open"])) {
-          border-width: 3px;
-        }
-      }
-      .in-not-data-\\[state\\=open\\]\\:b-4 {
-        :where(*:not([data-state="open"])) & {
-          border-width: 4px;
-        }
-      }
-      .parent-not-data-\\[state\\=open\\]\\:b-5 {
-        :where(*:not([data-state="open"]) > &) {
-          border-width: 5px;
-        }
-      }
       .peer-not-data-\\[state\\=collapsed\\]\\/sidebar\\:flex {
         &:is(:where(.peer\\/sidebar):not([data-state="collapsed"]) ~ *) {
           display: flex;
@@ -1596,9 +1581,24 @@ describe('preset-wind4', () => {
           border-width: 2px;
         }
       }
+      .parent-not-data-\\[state\\=open\\]\\:b-5 {
+        :where(*:not([data-state="open"]) > &) {
+          border-width: 5px;
+        }
+      }
       .previous-not-data-\\[state\\=open\\]\\:b-6 {
         :where(*:not([data-state="open"]) + &) {
           border-width: 6px;
+        }
+      }
+      .in-not-data-\\[state\\=open\\]\\:b-4 {
+        :where(*:not([data-state="open"])) & {
+          border-width: 4px;
+        }
+      }
+      .has-not-data-\\[state\\=open\\]\\:b-3 {
+        &:has(*:not([data-state="open"])) {
+          border-width: 3px;
         }
       }
       "
@@ -1722,13 +1722,13 @@ describe('preset-wind4', () => {
 
     expect(css).toMatchInlineSnapshot(`
       "/* layer: default */
-      .aria-\\[level\\=2\\]\\:flex[aria-level="2"],
-      .data-\\[spacing\\=0\\]\\:flex[data-spacing="0"],
-      .data-\\[state\\=open\\]\\:flex[data-state=open],
       .not-data-\\[spacing\\=0\\]\\:flex:not([data-spacing="0"]){display:flex;}
       .group-data-\\[spacing\\=0\\]\\:flex{
       &:is(:where(.group)[data-spacing="0"] *){display:flex;}
-      }"
+      }
+      .aria-\\[level\\=2\\]\\:flex[aria-level="2"],
+      .data-\\[spacing\\=0\\]\\:flex[data-spacing="0"],
+      .data-\\[state\\=open\\]\\:flex[data-state=open]{display:flex;}"
     `)
   })
 
@@ -2259,12 +2259,12 @@ describe('important', () => {
       /* layer: theme */
       :root, :host { --colors-blue-DEFAULT: oklch(70.7% 0.165 254.624); --colors-red-DEFAULT: oklch(70.4% 0.191 22.216); }
       /* layer: shortcuts */
-      .dark .hover\\:btn:hover{color:color-mix(in srgb, var(--colors-blue-DEFAULT) var(--un-text-opacity), transparent);}
       .hover\\:btn:hover{color:color-mix(in srgb, var(--colors-red-DEFAULT) var(--un-text-opacity), transparent);}
       @supports (color: color-mix(in lab, red, red)){
-      .dark .hover\\:btn:hover{color:color-mix(in oklab, var(--colors-blue-DEFAULT) var(--un-text-opacity), transparent);}
       .hover\\:btn:hover{color:color-mix(in oklab, var(--colors-red-DEFAULT) var(--un-text-opacity), transparent);}
-      }"
+      .dark .hover\\:btn:hover{color:color-mix(in oklab, var(--colors-blue-DEFAULT) var(--un-text-opacity), transparent);}
+      }
+      .dark .hover\\:btn:hover{color:color-mix(in srgb, var(--colors-blue-DEFAULT) var(--un-text-opacity), transparent);}"
     `)
   })
 
@@ -2457,6 +2457,27 @@ describe('tailwind v4 min-<breakpoint> variants', () => {
     })
     const { css } = await uno.generate('min-max-sm:flex', { preflights: false })
     expect(css).not.toContain('@media')
+  })
+
+  it('sorts a min-<named> or max-<named> block with the breakpoint it aliases', async () => {
+    const uno = await createGenerator({
+      presets: [
+        presetWind4(),
+      ],
+    })
+    const { css } = await uno.generate('max-lg:p-1 max-md:p-1 max-sm:p-1 min-lg:p-1 lg:p-1 min-md:p-1 md:p-1 min-sm:p-1 sm:p-1', { preflights: false })
+    const blocks = [
+      '@media (max-width: calc(64rem - 0.1px)){',
+      '@media (max-width: calc(48rem - 0.1px)){',
+      '@media (max-width: calc(40rem - 0.1px)){',
+      '@media (min-width: 40rem){',
+      '@media (min-width: 48rem){',
+      '@media (min-width: 64rem){',
+    ].map(block => css.indexOf(block))
+    expect(blocks).not.toContain(-1)
+    expect(blocks).toEqual([...blocks].sort((a, b) => a - b))
+    // inside the shared block the plain breakpoint util leads, as Tailwind compares the candidates
+    expect(css.indexOf('.md\\:p-1')).toBeLessThan(css.indexOf('.min-md\\:p-1'))
   })
 })
 

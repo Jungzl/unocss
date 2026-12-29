@@ -177,6 +177,7 @@ export const presetWind4 = definePreset<PresetWind4Options, Theme>((options = {}
     variants: variants(options),
     variantApplyOrder: 'left-to-right',
     propertyOrder: order,
+    variantOrder: true,
     cssVarShorthand: true,
     prefix: options.prefix,
     postprocess: postprocessors(options),
