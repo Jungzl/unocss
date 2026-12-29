@@ -39,6 +39,9 @@
 [op-20=""]{opacity:0.2;}
 [all\:transition-400=""] *{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:400ms;}
 [transition~="\32 00"]{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:200ms;}
+[un-placeholder~="text-red"]::placeholder{--un-text-opacity:1;color:rgb(248 113 113 / var(--un-text-opacity));}
+[before-content~="\[quoted\:\!\]"]::before{content:"!";}
+[after~="content-\[string\:\!\]"]::after{content:!;}
 [peer=""]:checked~[peer-checked~="text-4xl"]{font-size:2.25rem;line-height:2.5rem;}
 [peer=""]:not(:placeholder-shown)~[peer-not-placeholder-shown~="origin-top-left"]{transform-origin:top left;}
 [peer=""]:not(:placeholder-shown)~[peer-not-placeholder-shown~="-translate-y-4"]{--un-translate-y:-1rem;transform:translateX(var(--un-translate-x)) translateY(var(--un-translate-y)) translateZ(var(--un-translate-z)) rotate(var(--un-rotate)) rotateX(var(--un-rotate-x)) rotateY(var(--un-rotate-y)) rotateZ(var(--un-rotate-z)) skewX(var(--un-skew-x)) skewY(var(--un-skew-y)) scaleX(var(--un-scale-x)) scaleY(var(--un-scale-y)) scaleZ(var(--un-scale-z));}
@@ -51,9 +54,6 @@
 [peer=""]:focus~[peer-focus~="scale-75"]{--un-scale-x:0.75;--un-scale-y:0.75;transform:translateX(var(--un-translate-x)) translateY(var(--un-translate-y)) translateZ(var(--un-translate-z)) rotate(var(--un-rotate)) rotateX(var(--un-rotate-x)) rotateY(var(--un-rotate-y)) rotateZ(var(--un-rotate-z)) skewX(var(--un-skew-x)) skewY(var(--un-skew-y)) scaleX(var(--un-scale-x)) scaleY(var(--un-scale-y)) scaleZ(var(--un-scale-z));}
 [peer=""]:focus~[peer-focus~="text-green-500"]{--un-text-opacity:1;color:rgb(34 197 94 / var(--un-text-opacity));}
 [backdrop-element~="filter"]::backdrop{filter:var(--un-blur) var(--un-brightness) var(--un-contrast) var(--un-drop-shadow) var(--un-grayscale) var(--un-hue-rotate) var(--un-invert) var(--un-saturate) var(--un-sepia);}
-[un-placeholder~="text-red"]::placeholder{--un-text-opacity:1;color:rgb(248 113 113 / var(--un-text-opacity));}
-[before-content~="\[quoted\:\!\]"]::before{content:"!";}
-[after~="content-\[string\:\!\]"]::after{content:!;}
 @media (max-width: 767.9px){
 .\<md\:color-red{--un-text-opacity:1;color:rgb(248 113 113 / var(--un-text-opacity));}
 }

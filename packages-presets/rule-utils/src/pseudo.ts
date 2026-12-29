@@ -17,12 +17,31 @@ const lastAppendedSegments = new WeakMap<object, { prefix: string, segment: stri
 /**
  * Note: the order of following pseudo classes will affect the order of generated css.
  *
- * Reference: https://github.com/tailwindlabs/tailwindcss/blob/main/src/corePlugins.js#L83
+ * Reference: https://github.com/tailwindlabs/tailwindcss/blob/v4.3.3/packages/tailwindcss/src/variants.ts#L673-L773
  */
 export const PseudoClasses: Record<string, string> = Object.fromEntries([
-  // pseudo elements part 1
+  // pseudo elements
   ['first-letter', '::first-letter'],
   ['first-line', '::first-line'],
+  ['marker', '::marker'],
+  ['selection', '::selection'],
+  ['file', '::file-selector-button'],
+  ['placeholder', '::placeholder'],
+  ['details-content', '::details-content'],
+  ['before', '::before'],
+  ['after', '::after'],
+
+  // The list order is the emitted sort order and follows Tailwind's registry.
+  // tree-structural
+  ['first', ':first-child'],
+  ['last', ':last-child'],
+  ['only', ':only-child'],
+  'only-child',
+  ['odd', ':nth-child(odd)'],
+  ['even', ':nth-child(even)'],
+  'first-of-type',
+  'last-of-type',
+  'only-of-type',
 
   // location
   'any-link',
@@ -62,32 +81,18 @@ export const PseudoClasses: Record<string, string> = Object.fromEntries([
   'disabled',
   'popover-open',
 
-  // tree-structural
-  'root',
-  'empty',
-  ['even-of-type', ':nth-of-type(even)'],
-  ['even', ':nth-child(even)'],
-  ['odd-of-type', ':nth-of-type(odd)'],
-  ['odd', ':nth-child(odd)'],
+  // functional tree-structural
   ['nth', `:nth-child(${PseudoPlaceholder})`],
   ['nth-last', `:nth-last-child(${PseudoPlaceholder})`],
-  ['nth-last-of-type', `:nth-last-of-type(${PseudoPlaceholder})`],
+  ['even-of-type', ':nth-of-type(even)'],
+  ['odd-of-type', ':nth-of-type(odd)'],
   ['nth-of-type', `:nth-of-type(${PseudoPlaceholder})`],
-  'first-of-type',
-  ['first', ':first-child'],
-  'last-of-type',
-  ['last', ':last-child'],
-  ['only', ':only-child'],
-  'only-child',
-  'only-of-type',
+  ['nth-last-of-type', `:nth-last-of-type(${PseudoPlaceholder})`],
 
-  // pseudo elements part 2
+  'root',
+
+  // Tailwind has no equivalent
   ['backdrop-element', '::backdrop'],
-  ['placeholder', '::placeholder'],
-  ['before', '::before'],
-  ['after', '::after'],
-  ['file', '::file-selector-button'],
-  ['details-content', '::details-content'],
 ].map(key => Array.isArray(key)
   ? key
   : [key, `:${key}`]))
@@ -106,8 +111,13 @@ export const PseudoClassesColonKeys = Object.keys(PseudoClassesColon)
 // and hoist the rule above utilities that carry no sort at all.
 function getPseudoSortIndex(name: string): number | undefined {
   let index = PseudoClassesKeys.indexOf(name)
-  if (index === -1)
+  if (index === -1) {
+    if (name in PseudoClassesColon) {
+      // `backdrop` keeps its colon form; sort it right after `placeholder`.
+      return PseudoClassesKeys.indexOf('placeholder') + 0.5
+    }
     index = PseudoClassesColonKeys.indexOf(name)
+  }
   return index === -1
     ? undefined
     : index
@@ -120,14 +130,24 @@ export const PseudoClassFunctions = [
   'has',
 ]
 
+// Tailwind emits these four as one block ahead of the other pseudo elements.
+// `marker` and `selection` also apply to descendants, hence the lists.
 export const PseudoClassesMulti: Record<string, string[]> = Object.fromEntries([
   [
-    'selection',
-    ['::selection', ' *::selection'],
+    'first-letter',
+    ['::first-letter'],
+  ],
+  [
+    'first-line',
+    ['::first-line'],
   ],
   [
     'marker',
     ['::marker', ' *::marker'],
+  ],
+  [
+    'selection',
+    ['::selection', ' *::selection'],
   ],
 ])
 

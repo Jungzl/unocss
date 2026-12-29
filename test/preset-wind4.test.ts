@@ -1405,6 +1405,12 @@ describe('preset-wind4', () => {
           ) !important;
         }
       }
+      :is(.\\*\\:last\\:p-2 > *):last-child {
+        padding: calc(var(--spacing) * 2);
+      }
+      :is(.last\\:\\*\\:p-2:last-child > *) {
+        padding: calc(var(--spacing) * 2);
+      }
       :where(.hover\\:space-x-4:hover > :not(:last-child)) {
         --un-space-x-reverse: 0;
         margin-inline-start: calc(
@@ -1416,12 +1422,6 @@ describe('preset-wind4', () => {
       }
       .hover\\:icon:hover > .icon {
         color: red;
-      }
-      :is(.\\*\\:last\\:p-2 > *):last-child {
-        padding: calc(var(--spacing) * 2);
-      }
-      :is(.last\\:\\*\\:p-2:last-child > *) {
-        padding: calc(var(--spacing) * 2);
       }
       :is(.\\*\\:data-\\[avatar\\]\\:rounded-full > *)[data-avatar] {
         border-radius: calc(infinity * 1px);

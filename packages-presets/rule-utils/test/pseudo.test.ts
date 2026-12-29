@@ -533,14 +533,14 @@ it('nth-child with bracket notation', async () => {
       .nth-last-\\[2n\\+1_of_li\\.foo\\]\\:foo-1:nth-last-child(2n+1 of li.foo){order:1;}
       .nth-last-\\[3\\]\\:foo-3:nth-last-child(3){order:3;}
       .nth-last-\\[odd\\]\\:foo-2:nth-last-child(odd){order:2;}
-      .nth-last-of-type-\\[2n\\+1\\]\\:foo-1:nth-last-of-type(2n+1){order:1;}
-      .nth-last-of-type-\\[2n\\+1_of_li\\.foo\\]\\:foo-1:nth-last-of-type(2n+1 of li.foo){order:1;}
-      .nth-last-of-type-\\[3\\]\\:foo-3:nth-last-of-type(3){order:3;}
-      .nth-last-of-type-\\[odd\\]\\:foo-2:nth-last-of-type(odd){order:2;}
       .nth-of-type-\\[2n\\+1\\]\\:foo-1:nth-of-type(2n+1){order:1;}
       .nth-of-type-\\[2n\\+1_of_li\\.foo\\]\\:foo-1:nth-of-type(2n+1 of li.foo){order:1;}
       .nth-of-type-\\[3\\]\\:foo-3:nth-of-type(3){order:3;}
-      .nth-of-type-\\[odd\\]\\:foo-2:nth-of-type(odd){order:2;}"
+      .nth-of-type-\\[odd\\]\\:foo-2:nth-of-type(odd){order:2;}
+      .nth-last-of-type-\\[2n\\+1\\]\\:foo-1:nth-last-of-type(2n+1){order:1;}
+      .nth-last-of-type-\\[2n\\+1_of_li\\.foo\\]\\:foo-1:nth-last-of-type(2n+1 of li.foo){order:1;}
+      .nth-last-of-type-\\[3\\]\\:foo-3:nth-last-of-type(3){order:3;}
+      .nth-last-of-type-\\[odd\\]\\:foo-2:nth-last-of-type(odd){order:2;}"
     `)
 })
 
@@ -581,10 +581,10 @@ it('nth-child simple cases', async () => {
   expect(result.css)
     .toMatchInlineSnapshot(`
       "/* layer: default */
-      .nth-2\\:bg-blue:nth-child(2){background-color:blue;}
-      .nth-3\\:text-red:nth-child(3){color:red;}
       .first\\:bg-green:first-child{background-color:green;}
-      .last\\:text-purple:last-child{color:purple;}"
+      .last\\:text-purple:last-child{color:purple;}
+      .nth-2\\:bg-blue:nth-child(2){background-color:blue;}
+      .nth-3\\:text-red:nth-child(3){color:red;}"
     `)
 })
 
