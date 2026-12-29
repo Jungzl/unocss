@@ -40,6 +40,113 @@ export const orderContracts: [family: string, candidates: string[]][] = [
     'move modifier of compound variant to sub-variant if its also a compound variant',
     ['group-has-checked/menu:flex', 'group-has-focus/menu:flex'],
   ],
+
+  // utilities are placed by the properties they declare, not by their position in the preset
+  [
+    'numeric values',
+    ['p-10', 'p-2', 'p-[3px]', 'p-1'],
+  ],
+  [
+    'ring and shadow',
+    [
+      'ring-2',
+      'shadow-lg',
+      'ring-1',
+      'shadow',
+    ],
+  ],
+  [
+    'ring-inset after the outline utilities',
+    [
+      'ring-2',
+      'inset-ring-2',
+      'outline-2',
+      'outline-offset-2',
+      'ring-inset',
+    ],
+  ],
+  [
+    'border before its color',
+    ['border-red-500', 'border-2', 'border'],
+  ],
+  [
+    'mask edges before the linear and conic masks',
+    [
+      'mask-y-to-90%',
+      'mask-x-from-70%',
+      'mask-linear-from-4',
+      'mask-conic-from-55%',
+      'mask-radial-from-75%',
+    ],
+  ],
+  [
+    'inset before its longhands',
+    [
+      'left-0',
+      'top-0',
+      'inset-0',
+      'right-0',
+    ],
+  ],
+  [
+    'display',
+    [
+      'table-row',
+      'inline-flex',
+      'hidden',
+      'grid',
+      'flex',
+      'contents',
+      'block',
+      'inline-grid',
+      'inline',
+      'table',
+      'flow-root',
+      'inline-block',
+      'list-item',
+      'table-cell',
+      'inline-table',
+    ],
+  ],
+  [
+    'flex-direction',
+    [
+      'flex-row-reverse',
+      'flex-col',
+      'flex-row',
+      'flex-col-reverse',
+    ],
+  ],
+  [
+    'align-items',
+    [
+      'items-stretch',
+      'items-start',
+      'items-end',
+      'items-center',
+      'items-baseline',
+    ],
+  ],
+  [
+    'justify-content',
+    [
+      'justify-start',
+      'justify-center',
+      'justify-between',
+      'justify-end',
+      'justify-around',
+    ],
+  ],
+  [
+    'object-fit',
+    [
+      'object-cover',
+      'object-contain',
+      'object-fill',
+      'object-none',
+      'object-scale-down',
+    ],
+  ],
 ]
 
 describe.each(orderContracts)('variant ordering: %s', (_family, candidates) => {
