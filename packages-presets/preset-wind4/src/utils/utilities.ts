@@ -8,6 +8,9 @@ import { bracketTypeRe, numberWithUnitRE } from './handlers/regex'
 import { cssMathFnRE, directionMap, globalKeywords } from './mappings'
 import { detectThemeValue, generateThemeVariable, trackProperty, trackTheme } from './track'
 
+// The fallback block repeats the rule it enhances, so it must follow it.
+const COLOR_FALLBACK_PARENT_ORDER = 1
+
 // #region Number Resolver
 export function numberResolver(size: string, defaultValue?: string | number): number | undefined {
   const v = h.number(size) ?? defaultValue
@@ -319,10 +322,11 @@ export function colorCSSGenerator(
               : `${value}`} var(${alphaKey})`
             : `${value} ${alpha ?? `var(${alphaKey})`}`
           result.push({
-            [symbols.parent]: '@supports (color: color-mix(in lab, red, red))',
+            // SAFETY: `applyVariants` reads the tuple form of `symbols.parent` at runtime.
+            [symbols.parent]: ['@supports (color: color-mix(in lab, red, red))', COLOR_FALLBACK_PARENT_ORDER],
             [symbols.noMerge]: true,
             [property]: `color-mix(in oklab, ${colorValue}, transparent)${rawColorComment}`,
-          })
+          } as CSSValueInput)
         }
       }
       if (ctx?.theme) {

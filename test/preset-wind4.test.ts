@@ -602,6 +602,21 @@ describe('preset-wind4', () => {
     `)
   })
 
+  // the `@supports` block repeats the rule with a better colour function, so it has to be emitted
+  // after it: a block position a variant could move would let the fallback win in the browsers that
+  // support the enhancement
+  it('emits the colour fallback after the rule it enhances', async () => {
+    const uno = await createGenerator({
+      presets: [
+        presetWind4(),
+      ],
+      mergeSelectors: false,
+    })
+    const { css } = await uno.generate(['text-red-500', 'p-4', 'hover:m-2'], { preflights: false })
+
+    expect(css.indexOf('.text-red-500{')).toBeLessThan(css.indexOf('@supports (color: color-mix'))
+  })
+
   // https://github.com/unocss/unocss/issues/5370
   // Arbitrary var() values are complete colors and must not be wrapped in
   // color-mix(). This matches preset-mini/preset-wind3 and Tailwind v4, where
