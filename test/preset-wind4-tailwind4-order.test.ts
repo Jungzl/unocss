@@ -71,6 +71,17 @@ export const orderContracts: [family: string, candidates: string[], options?: Ge
     ['border-red-500', 'border-2', 'border'],
   ],
   [
+    'divide style and color before border widths',
+    [
+      'border-2',
+      'border-solid',
+      'border-red-500',
+      'divide-solid',
+      'divide-red-500',
+      'divide-x-2',
+    ],
+  ],
+  [
     'mask edges before the linear and conic masks',
     [
       'mask-y-to-90%',
