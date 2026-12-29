@@ -82,6 +82,18 @@ export const orderContracts: [family: string, candidates: string[], options?: Ge
     ],
   ],
   [
+    'gradient stops in from, via, to order',
+    [
+      'bg-linear-to-r',
+      'from-green-500',
+      'from-10%',
+      'via-blue-500',
+      'via-30%',
+      'to-green-500',
+      'to-90%',
+    ],
+  ],
+  [
     'mask edges before the linear and conic masks',
     [
       'mask-y-to-90%',
