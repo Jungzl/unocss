@@ -274,6 +274,145 @@ run({
 })
 
 run({
+  name: 'order-wind4',
+  rule,
+  languageOptions: {
+    parser: vueParser,
+  },
+  settings: {
+    unocss: {
+      configPath: fileURLToPath(new URL('./fixtures/uno-wind4.config.ts', import.meta.url)),
+    },
+  },
+  valid: [
+    html`
+      <template>
+        <div text="center lg" p="2 10" bg="hover:blue-400 focus:blue-500"></div>
+      </template>
+    `,
+    html`
+      <template>
+        <div class="p-2 hover:p-2"></div>
+      </template>
+    `,
+    html`
+      <template>
+        <div class="p-2 p-10"></div>
+      </template>
+    `,
+    html`
+      <template>
+        <div class="p-4 pt-2"></div>
+      </template>
+    `,
+    html`
+      <template>
+        <div class="hover:flex focus:flex"></div>
+      </template>
+    `,
+    html`
+      <template>
+        <div class="sm:p-2 dark:p-2"></div>
+      </template>
+    `,
+  ],
+  invalid: [
+    {
+      code: html`
+        <template>
+          <div text="lg center" p="10 2" bg="focus:blue-500 hover:blue-400"></div>
+        </template>
+      `,
+      output: output => expect(output).toMatchInlineSnapshot(`
+        "<template>
+          <div text="center lg" p="2 10" bg="hover:blue-400 focus:blue-500"></div>
+        </template>"
+      `),
+      errors: [
+        { messageId: 'invalid-order' },
+        { messageId: 'invalid-order' },
+        { messageId: 'invalid-order' },
+      ],
+    },
+    {
+      code: html`
+        <template>
+          <div class="hover:p-2 p-2"></div>
+        </template>
+      `,
+      output: output => expect(output).toMatchInlineSnapshot(`
+        "<template>
+          <div class="p-2 hover:p-2"></div>
+        </template>"
+      `),
+      errors: [
+        { messageId: 'invalid-order' },
+      ],
+    },
+    {
+      code: html`
+        <template>
+          <div class="p-10 p-2"></div>
+        </template>
+      `,
+      output: output => expect(output).toMatchInlineSnapshot(`
+        "<template>
+          <div class="p-2 p-10"></div>
+        </template>"
+      `),
+      errors: [
+        { messageId: 'invalid-order' },
+      ],
+    },
+    {
+      code: html`
+        <template>
+          <div class="pt-2 p-4"></div>
+        </template>
+      `,
+      output: output => expect(output).toMatchInlineSnapshot(`
+        "<template>
+          <div class="p-4 pt-2"></div>
+        </template>"
+      `),
+      errors: [
+        { messageId: 'invalid-order' },
+      ],
+    },
+    {
+      code: html`
+        <template>
+          <div class="focus:flex hover:flex"></div>
+        </template>
+      `,
+      output: output => expect(output).toMatchInlineSnapshot(`
+        "<template>
+          <div class="hover:flex focus:flex"></div>
+        </template>"
+      `),
+      errors: [
+        { messageId: 'invalid-order' },
+      ],
+    },
+    {
+      code: html`
+        <template>
+          <div class="dark:p-2 sm:p-2"></div>
+        </template>
+      `,
+      output: output => expect(output).toMatchInlineSnapshot(`
+        "<template>
+          <div class="sm:p-2 dark:p-2"></div>
+        </template>"
+      `),
+      errors: [
+        { messageId: 'invalid-order' },
+      ],
+    },
+  ],
+})
+
+run({
   name: 'order-jsx',
   rule,
   languageOptions: {

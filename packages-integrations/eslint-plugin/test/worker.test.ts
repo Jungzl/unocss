@@ -5,6 +5,7 @@ import { createGenerator } from '@unocss/core'
 import { presetAttributify } from '@unocss/preset-attributify'
 import { presetMini } from '@unocss/preset-mini'
 import { presetWind3 } from '@unocss/preset-wind3'
+import { presetWind4 } from '@unocss/preset-wind4'
 import { describe, expect, it, vi } from 'vitest'
 import { runAsync, setGenerator } from '../src/worker'
 
@@ -125,6 +126,35 @@ throw new Error('load failed')
 
     expect(await runAsync(undefined, 'sort-attributify', 'text', 'lg center')).toBe('center lg')
     expect(await runAsync(undefined, 'sort-attributify', 'p', 'y-2 x-4')).toBe('x-4 y-2')
+  })
+
+  it('sort attributify with the emitted order', async () => {
+    const uno = await createGenerator({
+      presets: [
+        presetWind4(),
+        presetAttributify(),
+      ],
+    })
+    const details = uno.config.details
+    setGenerator(uno, undefined)
+
+    expect(await runAsync(undefined, 'sort-attributify', 'text', 'lg center')).toBe('center lg')
+    expect(await runAsync(undefined, 'sort-attributify', 'p', '10 2')).toBe('2 10')
+    expect(await runAsync(undefined, 'sort-attributify', 'bg', 'focus:blue-500 hover:blue-400')).toBe('hover:blue-400 focus:blue-500')
+    expect(uno.config.details).toBe(details)
+  })
+
+  it('sort with the emitted order', async () => {
+    const uno = await createGenerator({
+      presets: [
+        presetWind4(),
+      ],
+    })
+    setGenerator(uno, undefined)
+
+    expect(await runAsync(undefined, 'sort', 'p-10 p-2')).toBe('p-2 p-10')
+    expect(await runAsync(undefined, 'sort', 'pt-2 p-4')).toBe('p-4 pt-2')
+    expect(await runAsync(undefined, 'sort', 'focus:flex hover:flex')).toBe('hover:flex focus:flex')
   })
 
   it('leaves non-attributify attributes untouched', async () => {

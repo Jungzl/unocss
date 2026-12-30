@@ -83,23 +83,22 @@ async function actionSort(configPath: string | undefined, classes: string, id?: 
 
 async function actionSortAttributify(configPath: string | undefined, name: string, classes: string, id?: string): Promise<string | undefined> {
   const uno = await getGenerator(configPath, id)
+  const tokens = classes.trim().split(/\s+/).filter(Boolean)
+  if (!tokens.length)
+    return ''
 
-  if (!uno.config.details)
-    uno.config.details = true
-
-  const sorted: Array<[number, string]> = []
-  for (const token of classes.trim().split(/\s+/).filter(Boolean)) {
-    const parsed = await uno.parseToken(`[${name}~="${token}"]`)
-    if (!parsed?.length)
+  const prefix = `[${name}~="`
+  const selectors = tokens.map(token => `${prefix}${token}"]`)
+  for (const selector of selectors) {
+    if (!(await uno.parseToken(selector))?.length)
       return
-
-    const variantRank = (parsed[0][5]?.variantHandlers?.length || 0) * 100_000
-    sorted.push([parsed[0][0] + variantRank, token])
   }
 
+  const sorted = await sortRules(selectors.join(' '), uno)
   return sorted
-    .sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1]))
-    .map(([, token]) => token)
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(selector => selector.slice(prefix.length, -2))
     .join(' ')
 }
 
